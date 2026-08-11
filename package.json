@@ -1,0 +1,31 @@
+{
+  "name": "estatehub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scalable real-estate listing platform (Next.js + Express + PostgreSQL)",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:api dev:web",
+    "dev:api": "npm run dev --workspace @estatehub/api",
+    "dev:web": "npm run dev --workspace @estatehub/web",
+    "build": "npm run build --workspace @estatehub/api && npm run build --workspace @estatehub/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspace @estatehub/api",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "npm run db:migrate --workspace @estatehub/api",
+    "db:seed": "npm run db:seed --workspace @estatehub/api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "npm-run-all2": "^7.0.2",
+    "prettier": "^3.6.2"
+  }
+}

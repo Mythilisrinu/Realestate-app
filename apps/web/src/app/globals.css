@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+/**
+ * Design tokens.
+ *
+ * Tailwind v4 is configured in CSS: everything declared in `@theme` becomes a
+ * real utility (`bg-brand-600`, `text-ink-500`, `shadow-card`). Components
+ * therefore never hard-code a hex value, and a rebrand is an edit to this block
+ * rather than a find-and-replace across the component tree.
+ */
+@theme {
+  --color-brand-50: oklch(0.97 0.02 250);
+  --color-brand-100: oklch(0.94 0.04 250);
+  --color-brand-200: oklch(0.88 0.07 250);
+  --color-brand-300: oklch(0.79 0.11 253);
+  --color-brand-400: oklch(0.68 0.15 255);
+  --color-brand-500: oklch(0.6 0.18 258);
+  --color-brand-600: oklch(0.52 0.19 260);
+  --color-brand-700: oklch(0.44 0.17 261);
+  --color-brand-800: oklch(0.37 0.14 261);
+  --color-brand-900: oklch(0.31 0.11 261);
+
+  --color-ink-50: oklch(0.98 0.002 260);
+  --color-ink-100: oklch(0.95 0.004 260);
+  --color-ink-200: oklch(0.9 0.006 260);
+  --color-ink-300: oklch(0.82 0.008 260);
+  --color-ink-400: oklch(0.65 0.012 260);
+  --color-ink-500: oklch(0.52 0.014 260);
+  --color-ink-600: oklch(0.42 0.014 260);
+  --color-ink-700: oklch(0.34 0.014 262);
+  --color-ink-800: oklch(0.25 0.012 262);
+  --color-ink-900: oklch(0.18 0.01 262);
+
+  --color-accent-500: oklch(0.72 0.16 60);
+  --color-success-500: oklch(0.62 0.15 155);
+  --color-danger-500: oklch(0.58 0.2 25);
+
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.04), 0 4px 16px oklch(0 0 0 / 0.06);
+  --shadow-card-hover: 0 2px 6px oklch(0 0 0 / 0.06), 0 12px 32px oklch(0 0 0 / 0.1);
+
+  --radius-card: 0.875rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-800 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04';
+  }
+
+  /* Visible focus for keyboard users only — a ring on every mouse click is
+     noise, but removing it entirely breaks keyboard navigation. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+
+  /* Respect a user's reduced-motion preference across every animation. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Skeleton shimmer used by every loading state. */
+  .skeleton {
+    @apply animate-pulse rounded-md bg-ink-200;
+  }
+
+  /* Hides content visually while keeping it available to screen readers. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}

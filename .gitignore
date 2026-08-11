@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+*.log
+.env
+.env.local
+.env.*.local
+.DS_Store
+apps/api/storage/
+!apps/api/storage/.gitkeep
+*.tsbuildinfo
+
+# Local agent and editor metadata
+**/AGENTS.md
+**/CLAUDE.md
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+
+# Generated OpenAPI export (npm run openapi:export)
+apps/api/openapi.json
